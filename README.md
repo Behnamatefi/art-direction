@@ -4,6 +4,7 @@
 
 A single-file art direction spec, written to be handed to an AI. Point Claude, ChatGPT, Cursor or v0 at [`art-direction.md`](art-direction.md) and ask for a website, a deck, a poster or a report — the guide supplies the visual direction, theme behavior, and motion guidance.
 
+On `v2.0`, use the guide from this checkout. See the [Brass Hands and GitHub comparison](skills/art-direction/references/v2-visual-options.md) to choose which visual elements to adopt.
 
 ## Progressive Learning-Motion Orchestrator (Codex)
 

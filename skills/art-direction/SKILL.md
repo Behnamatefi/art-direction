@@ -5,12 +5,12 @@ description: Apply the dark-first Art Direction system to HTML, SVG, websites, r
 
 # Art Direction: primary orchestrator
 
-Read `art-direction.md` at the repository root before designing or reviewing. It is authoritative for identity, tokens, typography, language, themes, layout, accessibility, medium and motion. If installed independently and the root guide is unavailable, fetch `https://raw.githubusercontent.com/Behnamatefi/art-direction/main/art-direction.md`; use the bundled references below for educational work.
+Read `art-direction.md` at the repository root before designing or reviewing. It defines identity, tokens, typography, language, themes, layout, accessibility, medium and motion. If installed independently and the root guide is unavailable, fetch the [shared guide](https://raw.githubusercontent.com/Behnamatefi/art-direction/main/art-direction.md) and apply this skill's solid-surface rule and v2.0 interaction guidance.
 
 ## Standard workflow
 
 1. Determine the medium and apply the relevant §10 guidance. Ask about languages only if not established; default to English if unanswered. Use the Persian-specific rules when needed.
-2. Apply the existing theme-switcher, responsive layout, accessibility and print requirements.
+2. Apply the existing theme-switcher, responsive layout, accessibility and print requirements. Use solid background surfaces throughout; check assets and overlays for grain, scanlines, and decorative texture.
 3. For ordinary interfaces, use the purposeful-motion gate in §9. Do not automatically load educational or third-party skills. The §3 orange ceiling is 15% of meaningful visible elements, not one accent per screen. Add optional semantic secondary colors only when their distinct meanings improve comprehension; load `references/semantic-colors.md` **only if** a multi-category diagram, chart, classification, or learning module might need them.
 4. **For explanation, tutoring, simulation, interactive learning or conceptual visualizations:** load `references/learning-motion.md` and `references/skill-routing.md`. Apply the **Learning Value Gate before any dependency installation or animation implementation**.
 5. If the gate fails, build a static or interactive-static representation. This is a successful outcome.
@@ -20,6 +20,8 @@ Read `art-direction.md` at the repository root before designing or reviewing. It
    The helper installs only that allowlisted skill, non-interactively, for Codex. **No blanket install**. Installation is authorized by the user of this Art Direction setup; follow any sandbox/network permission restrictions. Do not claim success on failure.
 7. After installation, immediately open the target skill's actual `SKILL.md` and relevant references in the same turn. Do not assume the agent's skill discovery cache refreshed. Apply the specialist within the router's scope; it does not override this guide's learning gate.
 8. Review the finished artifact against §9, §12, and the educational checks. Verify real interactions, rapid state changes, keyboard/touch, reduced motion, both themes, requested languages, and static/print fallbacks where possible. State what was not verified.
+
+For menus and forms, use the §9 disclosure and field feedback patterns when those components occur. The [v2.0 reference](references/v2-visual-options.md) records those patterns and the visual options. Apply a visual option when the user chooses it.
 
 ## Delegation safety and scope
 

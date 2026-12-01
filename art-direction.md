@@ -31,7 +31,7 @@ These hold in every medium, at every size, in both themes, in both scripts. Ever
 7. **A theme changer is present by default.** Interactive artifacts offer dark and light. Add a language changer when multiple languages are requested. For static exports, provide both theme variants.
 8. **Every direction is logical, never physical.** `margin-inline-start`, `border-inline-start`, `text-align: start`. RTL must come free.
 9. **Respect each script.** English and Persian reach the same effect by different native means when both are requested.
-10. **Nothing announces itself.** Motion is a courtesy. Texture appears once. Restraint is the aesthetic, not a constraint on it.
+10. **Use solid background surfaces.** Reserve motion for interaction feedback, orientation, or explanation.
 
 ---
 
@@ -450,9 +450,9 @@ Only sections whose items are **genuinely heterogeneous and non-comparable** get
 
 This is the highest-leverage decision in the direction. Card grids turn a report into an admin panel.
 
-### Texture
+### Backgrounds
 
-**One texture, one place.** A 1px dot grid at 24px pitch, 3% opacity, radial-gradient, on the header block only. §10.5 may place its single grid on the page instead. Hidden in print. There is no second texture, no noise layer, no gradient mesh, no blur.
+Build surfaces from solid theme tokens, hairlines, and spacing. Exclude grain, scanlines, dot grids, and decorative texture overlays from page and component backgrounds in both themes. Content imagery can retain its original detail.
 
 ### Imagery
 
@@ -518,6 +518,12 @@ Inspect the product, its interaction frequency, existing motion tokens, and user
 - Respect reading direction when motion conveys direction. Use small, purposeful staggers only for occasional grouped entrances. Avoid looping decoration and animated numerical data in functional interfaces.
 - Honor `prefers-reduced-motion`: remove spatial movement and offer an immediate or gentle opacity transition. Ensure animated content remains accessible if scripts fail and appears in print.
 
+### Disclosure and form feedback
+
+- **Anchored disclosure.** Open a square, ruled panel beside its trigger. Update `aria-expanded` and the chevron immediately. For pointer and touch activation, bring in the panel with opacity and up to 4px of movement toward its resting position over 160ms using `cubic-bezier(0.23, 1, 0.32, 1)`. Use a 120ms neutral color transition for pointer feedback. Dismiss on Escape and restore focus to the trigger. Keep keyboard activation and reduced motion immediate.
+- **Form focus.** Change the focus outline and caret immediately using the contrast rules in §7. Reserve a stable boundary so adjacent fields stay in place. Keep labels visible and use text for any validation message.
+- **Project strip, when selected.** Start with a readable static list of linked projects. When controlled movement helps browse a long editorial strip, provide a labelled Play/Pause control and stop on focus or pointer entry. Keep the list static and fully accessible for reduced motion. Ordinary navigation and forms use static project links.
+
 ### Review
 
 Review each motion for purpose, frequency, timing, easing, origin, interruption, performance, reduced motion, and cohesion. Prefer removing or reducing unnecessary motion before polishing it. Inspect rapid reversal, keyboard and touch behavior, and reduced-motion states. When visual feel cannot be observed, report it as unverified; inspect slowed playback and real devices where feasible. For an explicit motion review, report findings in a Before / After / Why table with locations and a verdict.
@@ -552,7 +558,7 @@ The system is invariant; base size, canvas and purposeful color application vary
 
 - The full §6 rail applies as written.
 - Section-closing hairlines bleed to page edge minus 32px.
-- Header block carries the dot grid; nothing else does.
+- The header and page use solid surfaces.
 - The topbar (§5.5) is the first child of `<header>`, in flow, inline-end aligned. Nothing on the page is `position: fixed` or sticky.
 - Everything is a hairline-ruled row unless §7 earns it a card.
 - No sticky headers, no scroll-spy, no back-to-top button, no cookie-banner-shaped anything.
@@ -566,7 +572,7 @@ Long proposals and reports may use the chapter navigation and document component
 @page { size: A4; margin: 16mm 14mm; }
 ```
 
-Print defaults to the light palette and hides the controls. Provide dark and light variants for static deliverables. This is not a preference overriding dark-canonical — ink is not light, and a dark artifact printed on white stock is a different object. The dark theme is the screen truth; light is the paper truth. Print in whichever language is currently active; to deliver both, export twice. Keep the accent with `print-color-adjust: exact`. `break-inside: avoid` on cards and item rows; `break-after: avoid` on section headers. Hairlines become `0.5pt solid #C9C6C1`. Dot grid, theme toggle and hover affordances become `display: none`. **Force `.reveal { opacity: 1 !important; transform: none !important; }`** — an un-fired `IntersectionObserver` is the classic cause of a blank printed PDF.
+Print defaults to the light palette and hides the controls. Provide dark and light variants for static deliverables. This is not a preference overriding dark-canonical — ink is not light, and a dark artifact printed on white stock is a different object. The dark theme is the screen truth; light is the paper truth. Print in whichever language is currently active; to deliver both, export twice. Keep the accent with `print-color-adjust: exact`. `break-inside: avoid` on cards and item rows; `break-after: avoid` on section headers. Hairlines become `0.5pt solid #C9C6C1`. **Force `.reveal { opacity: 1 !important; transform: none !important; }`** — an un-fired `IntersectionObserver` is the classic cause of a blank printed PDF.
 
 ### 10.2 PRESENTATIONS
 
@@ -603,7 +609,7 @@ Print defaults to the light palette and hides the controls. Provide dark and lig
 - **The rail becomes a column of the grid:** a fixed-width metadata column running the full height at the start edge, carrying the index, the date, the authorship, the section labels — with a single hairline separating it from the content column, running the full poster height. This is the structural signature at poster scale.
 - **Ruled rows scale up.** A poster is a document read from 1.5m, not a collage. Sections close with full-bleed hairlines exactly as §6.
 - The single serif LEAD passage is the abstract or standfirst. Set it at 1.33× BODY with generous air around it — the air is what makes it read as the entry point.
-- **Never:** boxes, panels, or "sections" with fills. Rotated type. Text on images. More than one texture. Any decorative element that is not carrying information.
+- **Never:** boxes, panels, or "sections" with fills. Rotated type. Text on images. Any decorative element that is not carrying information.
 - Hairlines print at 0.5pt; anything thinner disappears. Keep the accent with `print-color-adjust: exact` and specify it as a spot or a CMYK-safe conversion.
 - Bleed 3mm, crop marks on, `--surface-page` extends into the bleed.
 
@@ -724,11 +730,9 @@ The following token overrides are local to this profile. Other roles inherit fro
 | `--accent` | `#FF5A26` | `#FF5A26` |
 | `--accent-ink` | `#101011` | `#101011` |
 | `--scenario-mark` | `#FF8058` | `#AD330B` |
-| `--texture-dot` | `rgba(150,150,150,.12)` | `rgba(105,105,100,.15)` |
 
 - Place the eyebrow and date above a statement and a short lead. When there is a primary decision number, pair it with its unit and a short qualification in one square-cornered callout. It sits beside the lead on wide screens and follows it in the reading order on compact screens. Put two to four supporting facts in the ruled summary strip below.
 - Allocate orange where it matters most: decision number, active scenario, or current step, under the 15% visible-element ceiling. The scenario explorer may use `--scenario-mark` for active bars and endpoints, plus optional semantic hues for genuinely distinct teaching concepts when the §3 gate passes. Inactive data, reference ticks and supporting UI stay neutral. The selected scenario remains identifiable without color.
-- Use `--texture-dot` for one subtle dot field at 26px pitch. It may extend over the page canvas. Opaque content surfaces stay solid, and print removes the texture.
 - Use `--text-secondary` for resting control labels and `--line-strong` where a control boundary carries meaning. Keep the keyboard focus treatment from §7.
 
 #### Chapter navigation
@@ -751,7 +755,7 @@ The following token overrides are local to this profile. Other roles inherit fro
 - Chapter emphasis may move between discrete chapter changes. Scenario geometry may interpolate when displayed values change. Scope these exceptions to the rail and chart, keep transitions at or below 400ms, and update the text values immediately. Favor an ease-out without overshoot. Reduced motion snaps both directly to their final states. Keep page content independent of continuous scroll position and all initial content visible before script runs.
 - A subject-specific, hairline-framed illustration may introduce the document. If it opens as a brief splash, provide a visible keyboard-operable skip button and an Escape action. Dismiss automatically within 1.25 seconds, with each transition at or below 400ms. Skip the splash on direct chapter links, restored history entries, reduced motion, and print. The reading view must already exist beneath it, and an unavailable or interrupted enhancement must leave that view accessible.
 - When delivering a standalone HTML file, bundle the fonts, licenses, and art with the document. The reading view and recommended numbers must work offline and with script disabled.
-- Use the A4 light print rules in §10.1. Remove chapter navigation, the splash, texture, toggles, and scenario controls. Print a labelled table of the recommended scenario with its units and totals, regardless of the last preview or selection. Keep the scope and milestone rows together and the chapter headings with their first content.
+- Use the A4 light print rules in §10.1. Remove chapter navigation, the splash, toggles, and scenario controls. Print a labelled table of the recommended scenario with its units and totals, regardless of the last preview or selection. Keep the scope and milestone rows together and the chapter headings with their first content.
 
 ---
 
@@ -824,7 +828,7 @@ Run applicable checks in dark and light for every selected language. Mark langua
 - [ ] Every radius is in `{0, 4, 10, 999}`; 999 used on at most one element.
 - [ ] Cards used in at most three places; everything comparable is a ruled row.
 - [ ] Section-closing hairlines bleed past the content column.
-- [ ] Exactly one texture, in exactly one place.
+- [ ] Page and component backgrounds are solid in both themes, including when disclosures and focus states are visible.
 - [ ] No card grid of equal boxes anywhere.
 
 **Mobile & touch** (verify at 390×844 and 320×568, in each selected language and theme)
@@ -847,6 +851,7 @@ Run applicable checks in dark and light for every selected language. Mark langua
 - [ ] Motion has a purpose and suits its frequency. Ordinary UI transitions finish under 300ms. Longer explanatory motion has a reason and never blocks interaction.
 - [ ] Functional data remains readable, interactive motion is interruptible, and accent colors stay constant during transitions.
 - [ ] `prefers-reduced-motion` handled.
+- [ ] If present, disclosures keep focus clear and keyboard activation immediate. Field focus does not move nearby content. A moving project strip starts only on request, pauses on focus and remains readable as a static list.
 - [ ] Print defaults to light and supports requested static theme variants; reveal states forced visible; `break-inside: avoid` on rows and cards.
 - [ ] The artifact still reads correctly in pure monochrome — severity, status and emphasis all survive.
 
