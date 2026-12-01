@@ -6,7 +6,7 @@ This is an **agent-orchestrated workflow**, not a programmatic skill-to-skill AP
 
 1. Apply the educational Learning Value Gate. Reject decorative or unnecessary motion.
 2. If a specialist is beneficial, select by **task**, not by popularity or availability.
-3. Check the installed skill; install only the selected allowlisted skill when missing.
+3. Check for the selected skill. Install it when missing if the task authorizes adding dependencies. Use the built-in rubric for recommendation-only work when a specialist is unavailable.
 4. Read the installed `SKILL.md` and any references needed for the current task.
 5. Execute only permitted behavior. A read-only analysis skill cannot silently become an implementation tool.
 6. Validate and report what was actually invoked.
@@ -42,11 +42,11 @@ node skills/art-direction/scripts/ensure-skill.mjs remove-animations
 The helper:
 - Accepts only the seven hardcoded GitHub-backed skill names.
 - Checks local project and global Codex paths before installing.
-- Installs just the requested missing skill, using the official skills CLI with noninteractive `--skill`, `--agent codex`, `--global` and `--yes`.
+- Installs the requested missing skill with the pinned skills CLI and noninteractive `--skill`, `--agent codex`, and `--yes` options.
 - Defaults to a global Codex installation so the current project need not be modified; `--scope project` is available when preferred.
 - Never reinstalls an existing skill or silently substitutes another source.
 - Reports errors such as unavailable Node/npm, disabled network, denied write access and missing skill after installation. Does not bypass sandbox restrictions.
-- Supports `--dry-run` and `--json` for inspection/testing.
+- Supports `--dry-run` to print the plan and `--json` for structured results and errors.
 
 It is intentional that an auto-installer executes a third-party package and fetches external skill content. Use only allowlisted known sources. Review any newly fetched skill instructions before executing their nontrivial workflows. Future upstream changes may affect behavior.
 

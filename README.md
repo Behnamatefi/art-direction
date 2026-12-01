@@ -13,7 +13,7 @@ The bundled `art-direction` agent skill can route educational HTML/SVG work to s
 
 **Light-mode surface:** The warm Reforge page background is `#F3F2F0`. It is now consistent between the core light theme and the long-form educational-document profile. This is the page background, not an instruction to change all light surfaces.
 
-**Lazy installation:** When an approved specialist is required but not installed, the skill runs the allowlisted [installer](skills/art-direction/scripts/ensure-skill.mjs). It installs **only the missing skill**, targeting Codex, instead of loading every dependency up front. This requires a Codex environment with network/install permissions and Node.js 22.20+ for the latest skills CLI. Installing a skill does not guarantee host skill-discovery refresh in the current turn; the agent reads its instructions directly. No third-party skill is bundled.
+**On-demand installation.** For a task that authorizes installing dependencies, the [installer](skills/art-direction/scripts/ensure-skill.mjs) adds the selected missing skill for Codex. The pinned skills CLI requires network access and Node.js 22.20 or newer. After installation, the agent reads the skill instructions directly.
 
 ```sh
 # Inspect a planned installation without changing anything
