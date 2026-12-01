@@ -4,7 +4,7 @@
 
 A single-file art direction spec, written to be handed to an AI. Point Claude, ChatGPT, Cursor or v0 at [`art-direction.md`](art-direction.md) and ask for a website, a deck, a poster or a report — the guide supplies the visual direction, theme behavior, and motion guidance.
 
-On `v2.0`, use the guide from this checkout. See the [Brass Hands and GitHub comparison](skills/art-direction/references/v2-visual-options.md) to choose which visual elements to adopt.
+The v2.0 guide includes all 22 approved patterns for identity, editorial work, utilities, and motion. Use the patterns that fit the artifact. [Pattern reference and sources](skills/art-direction/references/v2-visual-options.md)
 
 ## Progressive Learning-Motion Orchestrator (Codex)
 
@@ -44,8 +44,8 @@ Copy this prompt into your agent to set up the art direction in your project.
 ```text
 Set up the Art Direction guide in this project.
 
-1. Read https://raw.githubusercontent.com/Behnamatefi/art-direction/main/art-direction.md
-   and save a local copy as art-direction.md in the project.
+1. Read art-direction.md from this v2.0 checkout and save a copy
+   as art-direction.md in the target project.
 2. Add a short note to AGENTS.md, creating it if needed, instructing agents
    to read art-direction.md before creating or reviewing visual work.
    Preserve existing instructions.
@@ -113,7 +113,7 @@ Build a landing page for a developer tools company. Three sections.
 | 7 | Surface, depth & imagery | No shadows; the four radii; why cards are rationed |
 | 8 | Data expression | A fixed vocabulary — level meters, dot bars, dotted tracks, timelines |
 | 9 | Motion | Purpose, opportunity finding, implementation, and review |
-| 10 | Medium translations | Web, presentations, posters/print, mobile & touch, and **long-form web documents** |
+| 10 | Medium translations | Web, presentations, posters/print, mobile & touch, long-form web documents, and **22 v2.0 patterns** |
 | 11 | What would break this | Eleven named failure modes |
 | 12 | Acceptance checklist | Check each selected language and theme; report results |
 

@@ -1,11 +1,11 @@
 ---
 name: art-direction
-description: Apply the dark-first Art Direction system to HTML, SVG, websites, reports, and presentations. For educational artifacts, use a learning-value gate and conditionally load specialized motion skills; install approved missing Codex skills only when needed.
+description: Apply the dark-first Art Direction system to HTML, SVG, websites, reports, and presentations. Includes v2.0 identity, editorial, utility, and interaction patterns. For educational artifacts, apply the learning-value gate before selecting specialized motion skills.
 ---
 
 # Art Direction: primary orchestrator
 
-Read `art-direction.md` at the repository root before designing or reviewing. It defines identity, tokens, typography, language, themes, layout, accessibility, medium and motion. If installed independently and the root guide is unavailable, fetch the [shared guide](https://raw.githubusercontent.com/Behnamatefi/art-direction/main/art-direction.md) and apply this skill's solid-surface rule and v2.0 interaction guidance.
+Read `art-direction.md` at the repository root before designing or reviewing. It defines identity, tokens, typography, language, themes, layout, accessibility, medium and motion. If installed independently and the root guide is unavailable, fetch the [shared guide](https://raw.githubusercontent.com/Behnamatefi/art-direction/main/art-direction.md) and apply the bundled [v2.0 pattern reference](references/v2-visual-options.md) for v2.0-specific guidance.
 
 ## Standard workflow
 
@@ -21,7 +21,7 @@ Read `art-direction.md` at the repository root before designing or reviewing. It
 7. After installation, immediately open the target skill's actual `SKILL.md` and relevant references in the same turn. Do not assume the agent's skill discovery cache refreshed. Apply the specialist within the router's scope; it does not override this guide's learning gate.
 8. Review the finished artifact against §9, §12, and the educational checks. Verify real interactions, rapid state changes, keyboard/touch, reduced motion, both themes, requested languages, and static/print fallbacks where possible. State what was not verified.
 
-For menus and forms, use the §9 disclosure and field feedback patterns when those components occur. The [v2.0 reference](references/v2-visual-options.md) records those patterns and the visual options. Apply a visual option when the user chooses it.
+Use §10.6 and the [v2.0 pattern reference](references/v2-visual-options.md) to choose among all 22 adopted patterns. Match the patterns to the content and the user's task. For menus and forms, use the anchored disclosure and field focus behavior from §9 or the bundled reference. For motion, verify immediate controls, a static alternative, and reduced motion.
 
 ## Delegation safety and scope
 

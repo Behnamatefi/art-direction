@@ -91,6 +91,16 @@ Every value is a custom property. **No literal color may appear anywhere except 
 
 `--accent-wash` exists for one purpose: the fill behind a genuinely destructive confirmation, and print-safe highlighting. It is not a card background and not a hover state.
 
+### Warm safety-orange variant
+
+Use the paired overrides below when choosing the v2.0 warm accent. Keep the existing surface and text tokens. Where a medium overrides accent tokens, apply this variant after those overrides. Apply the same accent budget and role rules.
+
+| Token | Dark | Light |
+|---|---|---|
+| `--accent` | `#FF702D` | `#B83D10` |
+| `--accent-ink` | `#0B0B0C` | `#FFFFFF` |
+| `--accent-text` | `#FF702D` | `#B83D10` |
+
 ### The accent law
 
 **BUDGET: at most 15% of meaningful visible elements may use orange** in any viewport of a scrolling document, slide or poster. This is a maximum, not a target, and is an element count rather than pixel-area coverage. More than one orange element is allowed when several meaningful priorities or learning states benefit. There is no mandatory minimum.
@@ -522,7 +532,7 @@ Inspect the product, its interaction frequency, existing motion tokens, and user
 
 - **Anchored disclosure.** Open a square, ruled panel beside its trigger. Update `aria-expanded` and the chevron immediately. For pointer and touch activation, bring in the panel with opacity and up to 4px of movement toward its resting position over 160ms using `cubic-bezier(0.23, 1, 0.32, 1)`. Use a 120ms neutral color transition for pointer feedback. Dismiss on Escape and restore focus to the trigger. Keep keyboard activation and reduced motion immediate.
 - **Form focus.** Change the focus outline and caret immediately using the contrast rules in §7. Reserve a stable boundary so adjacent fields stay in place. Keep labels visible and use text for any validation message.
-- **Project strip, when selected.** Start with a readable static list of linked projects. When controlled movement helps browse a long editorial strip, provide a labelled Play/Pause control and stop on focus or pointer entry. Keep the list static and fully accessible for reduced motion. Ordinary navigation and forms use static project links.
+- **Project strip.** Start with a wrapped or static list of linked projects. Use the user-started playback in §10.6 where horizontal travel serves an editorial purpose.
 
 ### Review
 
@@ -757,6 +767,44 @@ The following token overrides are local to this profile. Other roles inherit fro
 - When delivering a standalone HTML file, bundle the fonts, licenses, and art with the document. The reading view and recommended numbers must work offline and with script disabled.
 - Use the A4 light print rules in §10.1. Remove chapter navigation, the splash, toggles, and scenario controls. Print a labelled table of the recommended scenario with its units and totals, regardless of the last preview or selection. Keep the scope and milestone rows together and the chapter headings with their first content.
 
+### 10.6 V2.0 COMPONENT AND MOTION PATTERNS
+
+Choose patterns by the content and the user's task. Preserve solid surfaces, the theme changer, and the language and focus behavior in §5 and §7. Use original or authorized imagery. The numbered entries match the bundled v2.0 reference.
+
+#### Identity and layout
+
+1. **Safety-orange accent.** Use the paired variant in §3 for consequential actions or meaningful selected states. Preserve a clear label or state marker and verify contrast in both themes.
+2. **Display and metadata pairing.** Set one tight headline in DISPLAY with a short META label for useful context. Use the native script and tracking rules in §4 and §5.
+3. **Split brief.** Pair context with the form or primary content. Keep the context first in the DOM and stack both columns at the compact breakpoint. Move any secondary rail below the primary task.
+4. **Report metadata.** Use a description list for facts such as role, scope, status, and date. Align short labels with values and divide the rows with hairlines.
+5. **Project evidence strip.** Present named, linked work as one semantic list with ruled separation. Let it wrap at narrow widths. Use a project name alongside a mark whenever the name helps identify the destination.
+6. **Square action frame.** Give the primary action a solid, square-cornered surface and a visible focus outline. Short corner marks may frame it. Keep the control label legible without the frame.
+7. **Masthead with useful context.** Align identity, navigation, a factual context line, and the primary action on a shared grid. On narrow screens retain essential actions and theme controls in reach. Use the disclosure pattern in §9 if secondary links need a menu.
+
+#### Work and editorial pages
+
+8. **Media-led work index.** Follow a lead figure with paired figures that stack at the compact breakpoint. Give each an identifiable caption and a direct project link. Align the figures on the same ruled grid as the text.
+9. **Case-study image sequence.** Show the work in context, then a system detail and an applied example. Caption what each frame demonstrates and preserve that reading order on mobile.
+10. **User-operated project film.** Start with a still and offer visible native playback controls. Supply captions for speech and sound cues and a text alternative for information conveyed only visually.
+11. **Ruled specifications.** Use aligned label and value columns for requirements. Use a description list for a single item or a table with headers for comparisons. Preserve the label and value relationship when the layout stacks.
+12. **Compact footer signature.** Close with the owner, a short credit where relevant, and one useful next link. Use a hairline and keep the footer in the reading order.
+
+#### Store and utility patterns
+
+13. **Numbered release groups.** Group related projects or products under headings with actual release identifiers, dates, and status. Let the heading carry the hierarchy and keep the entries simple.
+14. **Real status labels.** Put decision-relevant status text next to the item it describes. Use the current data state and keep the label legible without color.
+15. **Product detail layout.** Pair a lead image with the name, options, and primary action. Keep selected options explicit, use real variant state, and group detail rows and delivery information beneath.
+16. **Grouped FAQ disclosures.** Use topic headings above expandable question rows. Prefer native `<details>` and `<summary>`. Keep the open state visible, preserve focus, and make answers available in print.
+17. **Keyboard-friendly command menu.** Use a short action list with visible current focus. If presented as a composite menu, provide arrow-key navigation, Enter or Space activation as appropriate, and Escape dismissal with focus returned to the trigger. Keep ordinary links in normal tab order.
+18. **Inline status readout.** Present status, errors, or completion next to the relevant action. Use `role="status"` for polite updates to committed outcomes and associate field errors with their inputs.
+19. **Focused utility embed.** Provide a short introduction, an accessible name for the embedded tool, and a direct link that remains available if the embed fails. Let the embed reflow without taking over page scroll.
+
+#### Motion and direct manipulation
+
+20. **Optional evidence-strip playback.** Extend item 5 with a labelled Play/Pause control when playback helps readers browse an editorial sequence. Start paused and pause when focus or the pointer enters the moving content. Keep playback paused until the user restarts it. Provide the full static list with reduced motion, unavailable scripts, or print.
+21. **Named swatches and live preview.** Group labelled choices by the part they change. Use radio controls or an equivalent single-select group. Update one preview and its selected value from the same state on input. Keep color names and selection cues visible in both themes.
+22. **User-controlled rotation.** Let drag update a view directly, with keyboard-accessible previous and next view controls. Preserve ordinary page scrolling around the object. Provide instant discrete views and a representative still for reduced motion, unavailable scripts, and print.
+
 ---
 
 ## 11. WHAT WOULD BREAK THIS DIRECTION
@@ -876,3 +924,10 @@ Run applicable checks in dark and light for every selected language. Mark langua
 - [ ] With script disabled, the chapter links, document text, and recommended figures still work. When standalone HTML is required, check the file offline.
 - [ ] Reduced motion shows the final state immediately. A splash, if present, can be skipped and disappears within 1.25 seconds. Direct chapter links open without it.
 - [ ] Print after selecting a different scenario. The A4 output uses the active language, forces light, and includes the labelled recommended-scenario table and its totals.
+
+**V2.0 patterns (§10.6, when used)**
+
+- [ ] Each chosen pattern serves a real task or content type. Links, media, release facts, and availability labels match the content.
+- [ ] Lead media, split briefs, project entries, and utilities retain their reading order and fit at 320px. Images have text alternatives, and embedded tools have direct links.
+- [ ] Status and selection read clearly without color. Disclosures, menus, playback, swatches, and view controls work by keyboard and touch, with visible focus.
+- [ ] Evidence-strip playback requires explicit activation and stops on focus. Swatch state and view labels match the preview. Reduced motion and print preserve static content and representative views.
