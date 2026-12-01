@@ -4,7 +4,7 @@
  * No dependencies; does not execute a shell or accept an arbitrary repository.
  * Usage: node ensure-skill.mjs <name> [--scope global|project] [--dry-run] [--json]
  */
-import { existsSync } from 'node:fs';
+import { statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -19,11 +19,12 @@ const SOURCES = Object.freeze({
   'remove-animations': 'emilkowalski/skills',
 });
 
+const SKILLS_CLI = 'skills@1.9.1';
 const args = process.argv.slice(2);
+const json = args.includes('--json');
 let name;
 let scope = 'global';
 let dryRun = false;
-let json = false;
 function fail(message, code = 2) {
   if (json) process.stdout.write(JSON.stringify({ status: 'error', skill: name ?? null, message }) + '\n');
   else process.stderr.write('art-direction: ' + message + '\n');
@@ -31,8 +32,8 @@ function fail(message, code = 2) {
 }
 for (let i = 0; i < args.length; i++) {
   const arg = args[i];
+  if (arg === '--json') continue;
   if (arg === '--dry-run') dryRun = true;
-  else if (arg === '--json') json = true;
   else if (arg === '--scope') {
     scope = args[++i];
     if (!['project', 'global'].includes(scope)) fail('Scope must be global or project');
@@ -50,7 +51,16 @@ const paths = [
   join(home, '.codex', 'skills', name, 'SKILL.md'),
 ];
 if (process.env.CODEX_HOME) paths.push(join(resolve(process.env.CODEX_HOME), 'skills', name, 'SKILL.md'));
-const installedPath = paths.find(p => existsSync(p));
+
+function findInstalledSkill() {
+  try {
+    return paths.find(path => statSync(path, { throwIfNoEntry: false })?.isFile());
+  } catch (error) {
+    fail('Could not inspect skill files: ' + error.message);
+  }
+}
+
+const installedPath = findInstalledSkill();
 const source = SOURCES[name];
 function output(status, extra = {}) {
   const result = { status, skill: name, source, ...extra };
@@ -62,7 +72,7 @@ if (installedPath) {
   output('already-installed', { path: installedPath });
   process.exit(0);
 }
-const command = ['--yes', 'skills@latest', 'add', source, '--skill', name, '--agent', 'codex', '--yes'];
+const command = ['--yes', SKILLS_CLI, 'add', source, '--skill', name, '--agent', 'codex', '--yes'];
 if (scope === 'global') command.push('--global');
 if (dryRun) {
   output('would-install', { command: ['npx', ...command], scope });
@@ -70,7 +80,7 @@ if (dryRun) {
 }
 const [major, minor] = process.versions.node.split('.').map(Number);
 if (major < 22 || (major === 22 && minor < 20)) {
-  fail('skills CLI currently requires Node.js 22.20+. Upgrade Node before automatic installation.');
+  fail(SKILLS_CLI + ' requires Node.js 22.20+. Upgrade Node before automatic installation.');
 }
 const result = spawnSync('npx', command, {
   cwd: process.cwd(),
@@ -81,11 +91,12 @@ const result = spawnSync('npx', command, {
   shell: false,
 });
 if (result.error) fail('Installation process failed: ' + result.error.message);
+if (result.signal) fail('Installation process stopped by ' + result.signal);
 if (result.status !== 0) {
   const err = (result.stderr || result.stdout || '').trim().slice(-1200);
   fail('Installation failed (exit ' + result.status + '): ' + err);
 }
-const after = paths.find(p => existsSync(p));
+const after = findInstalledSkill();
 if (!after) {
   fail('Installer exited successfully, but no SKILL.md was found in expected Codex paths. Verify skill installation scope and discoverability.');
 }

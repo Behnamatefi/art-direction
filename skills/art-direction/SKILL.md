@@ -13,11 +13,11 @@ Read `art-direction.md` at the repository root before designing or reviewing. It
 2. Apply the existing theme-switcher, responsive layout, accessibility and print requirements. Use solid background surfaces throughout; check assets and overlays for grain, scanlines, and decorative texture.
 3. For ordinary interfaces, use the purposeful-motion gate in §9. Do not automatically load educational or third-party skills. The §3 orange ceiling is 15% of meaningful visible elements, not one accent per screen. Add optional semantic secondary colors only when their distinct meanings improve comprehension; load `references/semantic-colors.md` **only if** a multi-category diagram, chart, classification, or learning module might need them.
 4. **For explanation, tutoring, simulation, interactive learning or conceptual visualizations:** load `references/learning-motion.md` and `references/skill-routing.md`. Apply the **Learning Value Gate before any dependency installation or animation implementation**.
-5. If the gate fails, build a static or interactive-static representation. This is a successful outcome.
+5. If the gate fails, recommend a static or interactive-static representation in a review. For a build, implement that representation.
 6. If the gate passes, identify the smallest set of specialist skills that adds value. Before using one, check whether its exact skill is installed. If missing, run:
    `node skills/art-direction/scripts/ensure-skill.mjs <skill-name>`
    If this skill has been installed separately, locate this script relative to this `SKILL.md` at `scripts/ensure-skill.mjs`.
-   The helper installs only that allowlisted skill, non-interactively, for Codex. **No blanket install**. Installation is authorized by the user of this Art Direction setup; follow any sandbox/network permission restrictions. Do not claim success on failure.
+   The helper installs the selected allowlisted skill for Codex. Use it when the task authorizes installing dependencies. For recommendation-only work, use the built-in rubric if the specialist is unavailable and report that limitation.
 7. After installation, immediately open the target skill's actual `SKILL.md` and relevant references in the same turn. Do not assume the agent's skill discovery cache refreshed. Apply the specialist within the router's scope; it does not override this guide's learning gate.
 8. Review the finished artifact against §9, §12, and the educational checks. Verify real interactions, rapid state changes, keyboard/touch, reduced motion, both themes, requested languages, and static/print fallbacks where possible. State what was not verified.
 
@@ -34,4 +34,4 @@ For menus and forms, use the §9 disclosure and field feedback patterns when tho
 
 ## Output
 
-Return the requested HTML/SVG artifact or audit. Briefly identify: learning objective; static-versus-motion decision; dependencies actually used and installed; rejected motion; and tests completed/unverified. Do not push commits or open pull requests as a side effect of using this skill unless the user requests it.
+Return the artifact or review the user requested. For educational work, state the learning objective, the static or animated approach, and the specialists actually used. Report material motion decisions and verification limits. Do not push commits or open pull requests as a side effect of using this skill unless the user requests it.

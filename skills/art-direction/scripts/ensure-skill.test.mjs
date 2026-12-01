@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 const script = fileURLToPath(new URL('./ensure-skill.mjs', import.meta.url));
 function run(args, cwd, home) {
   return spawnSync(process.execPath, [script, ...args], {
-    cwd, encoding: 'utf8', env: { ...process.env, HOME: home, USERPROFILE: home },
+    cwd, encoding: 'utf8', env: { ...process.env, HOME: home, USERPROFILE: home, CODEX_HOME: join(home, '.codex') },
   });
 }
 function fixture(fn) {
@@ -30,7 +30,7 @@ test('plans lazy install of only selected approved skill', () => fixture((cwd, h
   const j = JSON.parse(r.stdout);
   assert.equal(j.status, 'would-install');
   assert.equal(j.source, 'emilkowalski/skills');
-  assert.deepEqual(j.command.slice(0, 4), ['npx', '--yes', 'skills@latest', 'add']);
+  assert.deepEqual(j.command.slice(0, 4), ['npx', '--yes', 'skills@1.9.1', 'add']);
   assert.ok(j.command.includes('remove-animations'));
   assert.ok(!j.command.includes('--global'));
 }));
@@ -48,4 +48,20 @@ test('global default is explicit and installation remains dry-run', () => fixtur
   const j = JSON.parse(r.stdout);
   assert.equal(j.scope, 'global');
   assert.ok(j.command.includes('--global'));
+}));
+test('malformed options produce JSON regardless of flag order', () => fixture((cwd, home) => {
+  const r = run(['animate', '--scope', 'wrong', '--json'], cwd, home);
+  assert.equal(r.status, 2);
+  assert.equal(r.stderr, '');
+  assert.deepEqual(JSON.parse(r.stdout), {
+    status: 'error',
+    skill: 'animate',
+    message: 'Scope must be global or project',
+  });
+}));
+test('a directory named SKILL.md does not count as an installed skill', () => fixture((cwd, home) => {
+  mkdirSync(join(cwd, '.agents', 'skills', 'anatomy', 'SKILL.md'), { recursive: true });
+  const r = run(['anatomy', '--dry-run', '--json'], cwd, home);
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(JSON.parse(r.stdout).status, 'would-install');
 }));
